@@ -9,3 +9,8 @@ A migration from a historical Diff Match Patch port should start with patch data
 5. Investigate supplementary-Unicode and heuristic differences separately.
 
 The native Rust API should be introduced only after the caller has selected explicit semantics for text positions and approximate matching.
+
+## Detailed Guides
+
+- [MIGRATION.md](MIGRATION.md) — Concrete API mappings and Rust, Python, WASM/JS, and C migration examples
+- [DMP Compatibility Specification v1](../spec/DMP-COMPATIBILITY-V1.md) — Exact compatibility profiles and semantics
