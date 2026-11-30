@@ -4,10 +4,16 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Command-line interface for Diffloom."
+description = "Command-line interface for Diffloom diff, match, and patch engine."
+readme = "../../README.md"
+documentation = "https://github.com/Crynspier/diffloom/blob/main/docs/spec/API.md"
+homepage = "https://github.com/Crynspier/diffloom"
+repository.workspace = true
+keywords = ["diff", "patch", "diff-match-patch", "fuzzy-match", "cli"]
+categories = ["command-line-utilities", "text-processing"]
 
 [dependencies]
-diffloom-core = { path = "../diffloom-core" }
+diffloom-core = { version = "0.2.0", path = "../diffloom-core" }
 
 [lints]
 workspace = true

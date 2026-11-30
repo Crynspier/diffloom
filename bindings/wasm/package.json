@@ -1,0 +1,19 @@
+{
+  "name": "diffloom",
+  "version": "0.2.0",
+  "description": "WebAssembly/JavaScript binding for Diffloom with UTF-16 DMP compatibility",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "types": "./index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "cargo build --target wasm32-unknown-unknown --release",
+    "test": "node --test test.mjs"
+  },
+  "license": "MIT OR Apache-2.0"
+}

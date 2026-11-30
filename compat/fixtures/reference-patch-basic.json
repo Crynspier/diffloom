@@ -1,0 +1,65 @@
+{
+  "profile": "dmp-python",
+  "operation": "patch",
+  "classification": "equivalent",
+  "reference": {
+    "implementation": "diff-match-patch-python-oracle",
+    "version": "20200713",
+    "revision": "compat/reference/dmp_reference.mjs"
+  },
+  "cases": [
+    {
+      "name": "standard-ascii",
+      "old": "abc",
+      "new": "axc",
+      "target": "abc",
+      "expected_patch": "@@ -1,3 +1,3 @@\n a\n-b\n+x\n c\n",
+      "expected_text": "axc",
+      "expected_applied": [
+        true
+      ]
+    },
+    {
+      "name": "spaces-literal-in-wire-format",
+      "old": "Hello world",
+      "new": "Hello Diffloom",
+      "target": "Hello world",
+      "expected_patch": "@@ -3,9 +3,12 @@\n llo \n-world\n+Diffloom\n",
+      "expected_text": "Hello Diffloom",
+      "expected_applied": [
+        true
+      ]
+    },
+    {
+      "name": "fuzzy-apply-with-concurrent-edit",
+      "old": "The quick brown fox jumps over the lazy dog.",
+      "new": "The quick red fox jumps over the lazy dog.",
+      "target": "The quick brown fox leaps over the lazy dog.",
+      "expected_text": "The quick red fox leaps over the lazy dog.",
+      "expected_applied": [
+        true
+      ]
+    },
+    {
+      "name": "unrelated-target-must-fail",
+      "old": "The quick brown fox jumps over the lazy dog.",
+      "new": "The quick red fox jumps over the lazy dog.",
+      "target": "completely unrelated document content here!!",
+      "expected_text": "completely unrelated document content here!!",
+      "expected_applied": [
+        false
+      ]
+    },
+    {
+      "name": "newline-and-percent-encoding",
+      "old": "a%b\nc",
+      "new": "a%b\nd",
+      "target": "a%b\nc",
+      "expected_patch": "@@ -1,5 +1,5 @@\n a%25b%0A\n-c\n+d\n",
+      "expected_text": "a%b\nd",
+      "expected_applied": [
+        true
+      ]
+    }
+  ]
+}

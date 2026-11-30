@@ -12,3 +12,4 @@ fuzz_target!(|data: &[u8]| {
     let new = parts.next().unwrap_or_default();
     let _ = DiffEngine::default().diff_with_status(old, new);
 });
+

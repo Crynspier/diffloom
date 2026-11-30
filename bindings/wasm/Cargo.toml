@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "diffloom-wasm"
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "WebAssembly binding for Diffloom with UTF-16 JavaScript DMP profile."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+diffloom-core = { path = "../../crates/diffloom-core" }
+
+[profile.release]
+opt-level = "s"
+lto = true

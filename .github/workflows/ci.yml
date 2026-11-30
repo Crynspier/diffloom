@@ -28,10 +28,55 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
-      - run: cargo fmt --all
+      - run: cargo fmt --all -- --check
       - run: cargo test --workspace
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo build --workspace
+      - run: cargo run -p compat-runner
+      - run: cargo bench -p diffloom-core --bench basic
+      - run: cargo run -p diffloom-core --example basic
+      - run: cargo doc -p diffloom-core --no-deps
+
+  c-abi-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build -p diffloom-ffi --release
+      - name: Compile and run C ABI smoke test
+        run: |
+          cc -Wall -Wextra -Werror -Iinclude crates/diffloom-ffi/examples/smoke.c \
+            -Ltarget/release -ldiffloom_ffi -Wl,-rpath,'$ORIGIN' -o target/release/c_smoke
+          ./target/release/c_smoke
+      - name: Run Python binding tests
+        env:
+          PYTHONPATH: bindings/python
+          DIFFLOOM_FFI_LIB: ${{ github.workspace }}/target/release/libdiffloom_ffi.so
+        run: python3 -m unittest discover -s bindings/python/tests -v
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cargo build --manifest-path bindings/wasm/Cargo.toml --target wasm32-unknown-unknown --release
+      - run: node --test bindings/wasm/test.mjs
+
+  fresh-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo package -p diffloom-core
+      - run: cargo new /tmp/fresh-consumer --bin
+      - run: cp crates/diffloom-core/examples/basic.rs /tmp/fresh-consumer/src/main.rs
+      - run: cargo add --manifest-path /tmp/fresh-consumer/Cargo.toml diffloom-core --path $GITHUB_WORKSPACE/crates/diffloom-core
+      - run: cargo run --manifest-path /tmp/fresh-consumer/Cargo.toml
 
   msrv:
     runs-on: ubuntu-latest

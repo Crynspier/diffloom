@@ -1,3 +1,9 @@
-/target
+target/
+dist/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+bindings/wasm/Cargo.lock
 **/*.swp
 .DS_Store

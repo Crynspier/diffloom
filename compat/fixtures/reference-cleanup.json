@@ -1,0 +1,63 @@
+{
+  "profile": "dmp-python",
+  "operation": "cleanup",
+  "classification": "equivalent",
+  "reference": {
+    "implementation": "diff-match-patch-python-oracle",
+    "version": "20200713",
+    "revision": "compat/reference/dmp_reference.mjs"
+  },
+  "cases": [
+    {
+      "name": "semantic-word-boundary",
+      "old": "The quick brown fox",
+      "new": "The fast red fox",
+      "cleanup": "semantic",
+      "expected_diffs": [
+        [
+          0,
+          "The "
+        ],
+        [
+          -1,
+          "quick brown"
+        ],
+        [
+          1,
+          "fast red"
+        ],
+        [
+          0,
+          " fox"
+        ]
+      ]
+    },
+    {
+      "name": "lossless-sentence-boundary",
+      "old": "Hello.\nWorld",
+      "new": "Hello.\nBrave\nWorld",
+      "cleanup": "semantic-lossless",
+      "expected_diffs": [
+        [
+          0,
+          "Hello.\n"
+        ],
+        [
+          1,
+          "Brave\n"
+        ],
+        [
+          0,
+          "World"
+        ]
+      ]
+    },
+    {
+      "name": "efficiency-merge-short-equal",
+      "old": "ab123456cd",
+      "new": "xy123456zw",
+      "cleanup": "efficiency",
+      "expected_reconstruct": "xy123456zw"
+    }
+  ]
+}

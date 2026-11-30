@@ -4,12 +4,14 @@ members = [
     "crates/diffloom-core",
     "crates/diffloom-cli",
     "crates/diffloom-ffi",
+    "compat/runner",
 ]
+exclude = ["bindings/wasm", "fuzz"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-license = "MIT"
+license = "MIT OR Apache-2.0"
 rust-version = "1.82"
 repository = "https://github.com/Crynspier/diffloom"
 description = "A modern, compatibility-first diff, match, and patch engine."

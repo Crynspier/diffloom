@@ -1,0 +1,177 @@
+{
+  "profile": "dmp-python",
+  "operation": "diff",
+  "classification": "equivalent",
+  "reference": {
+    "implementation": "diff-match-patch-python-oracle",
+    "version": "20200713",
+    "revision": "compat/reference/dmp_reference.mjs"
+  },
+  "cases": [
+    {
+      "name": "empty-to-empty",
+      "old": "",
+      "new": "",
+      "expected_diffs": []
+    },
+    {
+      "name": "empty-to-text",
+      "old": "",
+      "new": "abc",
+      "expected_diffs": [
+        [
+          1,
+          "abc"
+        ]
+      ]
+    },
+    {
+      "name": "text-to-empty",
+      "old": "abc",
+      "new": "",
+      "expected_diffs": [
+        [
+          -1,
+          "abc"
+        ]
+      ]
+    },
+    {
+      "name": "identical",
+      "old": "same",
+      "new": "same",
+      "expected_diffs": [
+        [
+          0,
+          "same"
+        ]
+      ]
+    },
+    {
+      "name": "single-char-replace",
+      "old": "abc",
+      "new": "axc",
+      "expected_diffs": [
+        [
+          0,
+          "a"
+        ],
+        [
+          -1,
+          "b"
+        ],
+        [
+          1,
+          "x"
+        ],
+        [
+          0,
+          "c"
+        ]
+      ]
+    },
+    {
+      "name": "insert-middle",
+      "old": "hello world",
+      "new": "hello brave world",
+      "expected_diffs": [
+        [
+          0,
+          "hello "
+        ],
+        [
+          1,
+          "brave "
+        ],
+        [
+          0,
+          "world"
+        ]
+      ]
+    },
+    {
+      "name": "word-replace",
+      "old": "The quick brown fox",
+      "new": "The quick red fox",
+      "expected_diffs": [
+        [
+          0,
+          "The quick "
+        ],
+        [
+          -1,
+          "brown"
+        ],
+        [
+          1,
+          "red"
+        ],
+        [
+          0,
+          " fox"
+        ]
+      ]
+    },
+    {
+      "name": "unicode-bmp",
+      "old": "zażółć gęślą",
+      "new": "zażółć gęślą!",
+      "expected_diffs": [
+        [
+          0,
+          "zażółć gęślą"
+        ],
+        [
+          1,
+          "!"
+        ]
+      ]
+    },
+    {
+      "name": "unicode-emoji-scalar",
+      "old": "a😀b",
+      "new": "a😎b",
+      "expected_diffs": [
+        [
+          0,
+          "a"
+        ],
+        [
+          -1,
+          "😀"
+        ],
+        [
+          1,
+          "😎"
+        ],
+        [
+          0,
+          "b"
+        ]
+      ]
+    },
+    {
+      "name": "multiline-edit",
+      "old": "line1\nline2\nline3\n",
+      "new": "line1\nLINE2\nline3\n",
+      "expected_diffs": [
+        [
+          0,
+          "line1\n"
+        ],
+        [
+          -1,
+          "line"
+        ],
+        [
+          1,
+          "LINE"
+        ],
+        [
+          0,
+          "2\nline3\n"
+        ]
+      ]
+    }
+  ]
+}

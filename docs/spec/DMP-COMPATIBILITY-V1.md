@@ -1,6 +1,6 @@
 # Diff Match Patch compatibility contract v1
 
-This document defines the compatibility boundary for Diffloom 0.1.0.
+This document defines the compatibility boundary for Diffloom.
 
 ## Canonical text model
 
@@ -49,7 +49,7 @@ Application builds the expected old chunk from equal and delete operations, loca
 
 ## Interoperability
 
-0.1.0 targets interoperability of patch grammar and payload encoding with historical Diff Match Patch implementations for ASCII and BMP text.
+Diffloom targets interoperability of patch grammar and payload encoding with historical Diff Match Patch implementations for ASCII and BMP text.
 
 No universal byte-for-byte output identity is claimed for:
 

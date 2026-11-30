@@ -5,6 +5,12 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 description = "Core diff, match, and patch engine for Diffloom."
+readme = "../../README.md"
+documentation = "https://github.com/Crynspier/diffloom/blob/main/docs/spec/API.md"
+homepage = "https://github.com/Crynspier/diffloom"
+repository.workspace = true
+keywords = ["diff", "patch", "diff-match-patch", "fuzzy-match"]
+categories = ["text-processing", "algorithms"]
 
 [lib]
 name = "diffloom_core"

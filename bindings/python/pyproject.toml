@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffloom"
+version = "0.2.0"
+description = "Python binding for the Diffloom diff, match, and patch engine."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+keywords = ["diff", "patch", "diff-match-patch", "fuzzy-match"]
+
+[tool.setuptools.packages.find]
+include = ["diffloom*"]

@@ -1,0 +1,98 @@
+{
+  "profile": "dmp-javascript",
+  "operation": "match",
+  "classification": "equivalent",
+  "reference": {
+    "implementation": "diff-match-patch-js-reference",
+    "version": "1.0.5-oracle",
+    "revision": "compat/reference/dmp_reference.mjs"
+  },
+  "cases": [
+    {
+      "name": "exact-middle",
+      "text": "hello brave world",
+      "pattern": "brave",
+      "location": 0,
+      "expected": 6
+    },
+    {
+      "name": "exact-near-loc",
+      "text": "abcdefabcdef",
+      "pattern": "def",
+      "location": 8,
+      "expected": 9
+    },
+    {
+      "name": "exact-earlier-loc",
+      "text": "abcdefabcdef",
+      "pattern": "def",
+      "location": 1,
+      "expected": 3
+    },
+    {
+      "name": "fuzzy-deletion",
+      "text": "hello brve world",
+      "pattern": "brave",
+      "location": 6,
+      "expected": 6
+    },
+    {
+      "name": "fuzzy-substitution",
+      "text": "hello brove world",
+      "pattern": "brave",
+      "location": 6,
+      "expected": 6
+    },
+    {
+      "name": "unrelated-no-match",
+      "text": "zzzzzzzzzz",
+      "pattern": "abcde",
+      "location": 0,
+      "expected": -1
+    },
+    {
+      "name": "unrelated-long",
+      "text": "The quick brown fox jumps over the lazy dog",
+      "pattern": "zyxwvut",
+      "location": 10,
+      "expected": -1
+    },
+    {
+      "name": "empty-pattern",
+      "text": "abcdef",
+      "pattern": "",
+      "location": 3,
+      "expected": 3
+    },
+    {
+      "name": "empty-text",
+      "text": "",
+      "pattern": "abc",
+      "location": 0,
+      "expected": -1
+    },
+    {
+      "name": "pattern-at-end",
+      "text": "prefix suffix",
+      "pattern": "suffix",
+      "location": 0,
+      "expected": 7
+    },
+    {
+      "name": "utf16-emoji-index",
+      "text": "a😀b",
+      "pattern": "b",
+      "location": 0,
+      "expected": 3,
+      "expected_scalar": 2
+    },
+    {
+      "name": "utf16-multi-emoji-index",
+      "text": "😀😎🚀end",
+      "pattern": "end",
+      "location": 0,
+      "expected": 6,
+      "expected_scalar": 3
+    }
+  ]
+}

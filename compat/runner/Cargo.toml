@@ -1,0 +1,17 @@
+[package]
+name = "compat-runner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Compatibility runner comparing Diffloom against pinned DMP references."
+
+[[bin]]
+name = "compat-runner"
+path = "src/main.rs"
+
+[dependencies]
+diffloom-core = { path = "../../crates/diffloom-core" }
+
+[lints]
+workspace = true
