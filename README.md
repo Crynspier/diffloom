@@ -1,7 +1,7 @@
 # Diffloom
 
-[![Crates.io](https://img.shields.io/crates/v/diffloom-core.svg)](https://crates.io/crates/diffloom-core)
-[![Docs.rs](https://docs.rs/diffloom-core/badge.svg)](https://docs.rs/diffloom-core)
+[![Crates.io](https://img.shields.io/crates/v/diffloom.svg)](https://crates.io/crates/diffloom)
+[![Docs.rs](https://docs.rs/diffloom/badge.svg)](https://docs.rs/diffloom)
 [![CI](https://github.com/Crynspier/diffloom/actions/workflows/ci.yml/badge.svg)](https://github.com/Crynspier/diffloom/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
 [![MSRV 1.82](https://img.shields.io/badge/MSRV-1.82-orange.svg)](rust-toolchain.toml)
@@ -30,15 +30,15 @@ Diffloom is a compact, zero-dependency Rust core (`#![forbid(unsafe_code)]`) tha
 
 ### Rust
 
-Add `diffloom-core` to your `Cargo.toml`:
+Add `diffloom` (or the standalone `diffloom-core`) to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-diffloom-core = "0.2"
+diffloom = "0.2"
 ```
 
 ```rust
-use diffloom_core::{
+use diffloom::{
     patch_apply, patch_from_text, patch_make, patch_to_text, DiffEngine, DiffOptions, MatchOptions,
 };
 
@@ -57,7 +57,7 @@ assert!(result.applied.iter().all(|ok| *ok));
 #### Budgets, Policies & Cooperative Cancellation
 
 ```rust
-use diffloom_core::{CancelToken, DiffMode, DiffOptions, DiffRequest, ResourcePolicy};
+use diffloom::{CancelToken, DiffMode, DiffOptions, DiffRequest, ResourcePolicy};
 
 let cancel = CancelToken::new();
 let run = DiffRequest {
